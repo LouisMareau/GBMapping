@@ -18,9 +18,9 @@ runs the desktop program.
 
 | | |
 | --- | --- |
-| `crates/gbmapping-core` | the ROM: finding the tables, reading maps and tilesets, drawing, editing, undo, edits files; `gbc` reads a Game Boy Color ROM into the same model and writes the edits back. No UI, no I/O. |
+| `crates/gbmapping-core` | the ROM: finding the tables, reading maps and tilesets, drawing, editing, undo, edits files; `events` reads and writes the maps' events and the texts they say, `sprites` finds the people's sprites; `anims` finds the tiles' animations; `gbc` reads a Game Boy Color ROM into the same model and writes the edits back. No UI, no I/O. |
 | `crates/gbmapping` | the editor, with [egui](https://github.com/emilk/egui); its page, manifest and service worker for the web |
-| `tools/` | generators (behavior names, map names, icons) and the browser check |
+| `tools/` | generators (behavior names, map names, the names of sprites, movements and items, icons) and the browser check |
 
 ## Checks
 
@@ -31,7 +31,8 @@ cargo test -p gbmapping-core
 runs the core's tests on made-up ROMs. Real ones can't be in the repository;
 name yours and they're opened, drawn and edited too. A ROM's profile goes
 after it, behind a `|`: every original it tells is then read and checked
-(its own tilesets, every metatile it uses, the map's size). A `.gbc` has its
+(its own tilesets, every metatile it uses, the map's size). Every map's events
+are read and written back, which must change no byte. A `.gbc` has its
 own check: read, drawn in colours, saved as it was opened, then with a block
 painted:
 
@@ -52,8 +53,9 @@ file chooser, tiles painted with the mouse, undo, the saved ROM and the
 exported edits compared with what they should be, tiles taken back from the
 reference, a map's original shown on its own tilesets when the profile tells
 one, a tileset copied for a map, two metatiles made to change places, a
-metatile duplicated and drawn on, a tile of another tileset put in a
-metatile, each undone, the edits kept across a reload, the app installable
+metatile duplicated and drawn on, a frame of an animation drawn on, a tile of
+another tileset put in a metatile, a person added who says a text and another
+dragged in the Events mode, each undone, the edits kept across a reload, the app installable
 and working offline. Screenshots land in
 `target/browser-check/`. A second ROM is opened as the reference of the first,
 with the first's map `map` on screen: Crystal next to the hack that has its

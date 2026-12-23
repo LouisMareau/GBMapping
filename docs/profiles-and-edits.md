@@ -57,6 +57,20 @@ by ROM address, metatiles by their number in the tileset. A block is
 `metatile | collision << 10 | elevation << 12`; a metatile is eight
 `tile | hflip << 10 | vflip << 11 | palette << 12`.
 
+`"events"` holds, by map, the events of the maps whose events changed, all of
+them (`{"objects": [{"id": 1, "graphics": 7, "x": 5, "y": 8, "elevation": 3,
+"movement": 8, "range": [1, 1], "trainer": 0, "sight": 0, "script":
+"0x081E8022", "flag": 0}], "warps": [{"x": 14, "y": 8, "elevation": 0, "warp":
+1, "group": 1, "num": 2}], "triggers": [{"x": 10, "y": 1, "elevation": 3,
+"var": 16464, "value": 0, "script": "0x…"}], "signs": [{"x": 15, "y": 13,
+"elevation": 0, "kind": 0, "data": "0x…"}]}`). Scripts are ROM addresses: a
+file is for that ROM, or a build with its scripts at the same place, but for
+the scripts written in the editor, which `"scripts"` holds by the address
+they had (`{"0x08E3D23C": {"text": "Hello!", "std": 2}}`): applied, each is
+written anew, and the events that ran it run the new one. What rebuilds a game
+from its sources has to write the events into the maps' `map.json` and the
+texts as scripts.
+
 A Game Boy Color game's edits are told in the editor's terms: a map twice as
 wide and as high as it has blocks, each of its tiles the quarter of a block,
 `((block / 4) * 2 + y) * 8 + (block % 4) * 2 + x` for the quarter at `x`, `y`
@@ -83,3 +97,11 @@ the ROM has them once unpacked) in hexadecimal, by its number in the
 tileset, and a palette's 16 colours (15 bits each) by its number. What reads
 an edits file to rebuild a game from its sources has to write those too, or
 the metatiles point at tiles that aren't there.
+
+`"graphics"` holds the tiles of [animations' frames](using.md#the-tiles-animations)
+that were drawn on: a tile's 32 bytes in hexadecimal, by where the tile is in
+the ROM (`{"0x510644": "0011…"}`). They aren't part of a tileset, and are
+written where they are: such a file is for that ROM, or a build that has its
+frames at the same place. Applied, only what is a frame's tile in that ROM is
+written; the rest is told and left alone. What rebuilds a game from its
+sources has to find the picture the frame comes from instead.
